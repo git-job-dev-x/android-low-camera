@@ -11,39 +11,65 @@ Example usage: security camera.
 ## Install on Windows
 
 
-
-**Download and install Android Studio**
-
-https://deveoper.android.com/studio/
-
 ---
 
 **Android SDK install**
 
-Install "SDK Tools" and "SDK Platform-tools" in Android Studio SDK Manager
+Install Java Development Kit (JDK).
+The Android SDK requires Java to run. Download and install a compatible JDK.
 
-Add Platform tools to Windows PATH:
+Download x64 installer:
+https://www.oracle.com/java/technologies/downloads/#jdk27-windows
 
-`%USERPROFILE%\AppData\Local\Android\Sdk\platform-tools`
+Install JDK.
+
+Ensure the `JAVA_HOME` environment variable is set to your JDK installation folder and the bin directory is added to your system Path,
+
+Download commandlinetools-win_latest.zip:
+https://developer.android.com/studio#command-line-tools-only
+
+Create Android\sdk directory at C: (C:\Android\sdk)
+
+Extract commandlinetools-win_latest.zip to C:\Android\sdk
+
+Configure Environment Variables You need to tell Windows where the SDK tools are located so you can run them from any terminal.
+
+Open the Start menu, search for "Edit the system environment variables," and open it.
+
+Click Environment Variables.
+
+Under User variables, click New and add `ANDROID_HOME` with the value C:\Android\sdk
+
+Find the Path variable in User variables, select it, and click Edit.
+
+Add the following paths to your system's Path environment variable:
+
+`C:\Android\sdk\cmdline-tools\latest\bin`
+
+`C:\Android\sdk\platform-tools`
+
+`C:\Android\sdk\build-tools\<version>` (use version number in build-tools directory)
 
 ---
 
-
 **Gradle install**
 
-Download and install:
+Download and install Gradle on Windows:
+https://docs.gradle.org/current/userguide/installation.html#ex-installing-manually
 
-https://gradle.org/install/
+Add the following path to your system's Path environment variable:
 
-Add Gradle to Windows PATH:
+`C:\Gradle\gradle-<version>\bin` (use Gradle version number)
 
-`C:\Gradle\gradle-7.6\bin`
+---
+
+**Clone this repository**
+
+`git clone https://github.com/git-job-dev-x/android-low-camera.git`
 
 ---
 
 **Debug build**
-
-`cd C:\Users\<user>\android-low-camera`
 
 `gradle assembleDebug`
 
@@ -54,8 +80,6 @@ Install to Android device:
 ---
 
 **Production build**
-
-`cd C:\Users\<user>\android-low-camera`
 
 `gradle assemble`
 
